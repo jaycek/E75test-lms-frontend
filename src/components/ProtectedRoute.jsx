@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
+import { checkUser } from "../services/userapi";
+import apiClient from "../services/axiosConfig";
 
 export default function ProtectedRoute({ children }) {
 
@@ -9,12 +11,9 @@ export default function ProtectedRoute({ children }) {
   const [isAuth, setIsAuth] = useState(false)
 
   useEffect(() => {
-    const checkUser = async () => {
+    const verifyUser = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:3000/users/checkUser", 
-          { withCredentials: true }
-        )
+        const response = await checkUser()
         console.log(response)
         setIsAuth(true)
       } catch (err) {
@@ -25,7 +24,7 @@ export default function ProtectedRoute({ children }) {
       }
     }
 
-    checkUser()
+    verifyUser()
   }, [navigate])
 
   if (loading) return <p>Checking auth...</p>

@@ -42,7 +42,7 @@ export const loginUser = async (data) => {
 // 🔹 Check logged-in user
 export const checkUser = async () => {
   const response = await apiClient.get("/checkUser");
-  return response.data;
+  return response;
 };
 
 // 🔹 Logout (if backend clears cookie)
